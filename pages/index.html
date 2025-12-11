@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Home</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div id="navbar"></div>
+
+    <div class="page-content">
+      <div class="form-card">
+        <h1>Welcome</h1>
+        <p class="sub">A small modular app which show your Todo List</p>
+        <p>Use the navigation above to try the app.</p>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script type="module">
+      import { Navbar } from "../components/navbar.js";
+      import { Footer } from "../components/footer.js";
+      document.getElementById("navbar").innerHTML = Navbar();
+      document.getElementById("footer").innerHTML = Footer();
+    </script>
+  </body>
+</html>

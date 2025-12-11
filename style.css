@@ -1,0 +1,167 @@
+/* style.css */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root{
+  --bg-1: #efe7ff;
+  --bg-2: #f6f0ff;
+  --accent: #6a3fb5;
+  --accent-dark: #512da8;
+  --muted: #6b6b6b;
+  --card: #ffffff;
+}
+
+html,body {
+  height: 100%;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  color: #222;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* NAV */
+nav {
+  width: 100%;
+  padding: 14px 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+nav a:hover { background: rgba(255,255,255,0.08); }
+
+/* Page content wrapper - ensures footer stays at bottom */
+.page-content {
+  flex: 1;               /* grow to push footer down */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 36px 20px;
+}
+
+/* center card for forms */
+.form-card {
+  width: 360px;
+  max-width: calc(100% - 40px);
+  background: var(--card);
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: 0 8px 20px rgba(80, 60, 100, 0.08);
+  text-align: center;
+}
+
+/* headings */
+h1, h2 { color: var(--accent-dark); margin-bottom: 12px; }
+p.sub { color: var(--muted); margin-bottom: 18px; }
+
+/* inputs */
+input[type="text"], input[type="email"], input[type="password"] {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1.5px solid #e6dafb;
+  font-size: 15px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  background: #fff;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(106,63,181,0.08);
+}
+
+/* button */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 15px;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(80,60,120,0.12); }
+
+/* small link row */
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* todos container */
+#todos-container {
+  width: 880px;
+  max-width: calc(100% - 40px);
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+  gap: 16px;
+}
+
+/* todo card */
+.todo {
+  background: #fff;
+  padding: 14px;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(80,60,120,0.05);
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.todo h3 {
+  font-size: 15px;
+  color: #2b1b4a;
+  margin-bottom: 8px;
+}
+
+.todo .meta { font-size: 13px; color: var(--muted); }
+
+/* FOOTER */
+footer {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+  color: #fff;
+  text-align: center;
+  font-weight: 600;
+  margin-top: auto; /* pushes footer to bottom */
+  box-shadow: 0 -6px 18px rgba(80,60,120,0.06);
+}
+
+/* responsive */
+@media (max-width: 520px) {
+  nav { gap: 12px; padding: 10px 0; }
+  .form-card { width: 94%; padding: 20px; }
+  #todos-container { grid-template-columns: 1fr; width: calc(100% - 24px); }
+}
